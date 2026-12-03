@@ -66,17 +66,18 @@ src/
 
 ## DisplayFlags & CLI Options
 
-| Flag | Short | DisplayFlags |
-|------|-------|-------------|
-| `--info` | `-i` | default (all sections with logo) |
-| `--cpu` | `-c` | show_cpu=true (detailed CPU + GPU + cache) |
-| `--mem` | `-m` | show_mem=true (total/free memory) |
-| `--os` | `-o` | show_os=true (OS, uptime, packages, shell, DE, WM, terminal, user) |
-| `--all` | `-a` | show_all=true, show_logo=false (everything) |
+| Flag     | Short | DisplayFlags                                                       |
+| -------- | ----- | ------------------------------------------------------------------ |
+| `--info` | `-i`  | default (all sections with logo)                                   |
+| `--cpu`  | `-c`  | show_cpu=true (detailed CPU + GPU + cache)                         |
+| `--mem`  | `-m`  | show_mem=true (total/free memory)                                  |
+| `--os`   | `-o`  | show_os=true (OS, uptime, packages, shell, DE, WM, terminal, user) |
+| `--all`  | `-a`  | show_all=true, show_logo=false (everything)                        |
 
 ## Output Rendering
 
 Default view shows neofetch-style summary with logo:
+
 - OS (name + version combined), Kernel, Hostname, Uptime, Packages, Shell (with version), DE (with version), WM (with version), Terminal, User
 - CPU (model + cores + speed), L1/L2/L3 Cache, GPU
 - Memory (used / total)
@@ -88,43 +89,43 @@ Default view shows neofetch-style summary with logo:
 
 ## Linux Data Sources
 
-| Field | Source |
-|-------|--------|
-| os_name, os_version, distro_id | `/etc/os-release` (`NAME=`, `VERSION=`, `ID=`) |
-| kernel | `/proc/version` → fallback `uname -r` |
-| hostname | `/etc/hostname` → fallback `uname -n` |
-| cpu_* | `/proc/cpuinfo` |
-| l1/l2/l3_cache | `/sys/devices/system/cpu/cpu0/cache/indexN/{level,size,type}` |
-| total/free memory | `/proc/meminfo` (`MemTotal:`, `MemAvailable:`) |
-| uptime | `/proc/uptime` |
-| gpu | `nvidia-smi`, `lspci`, `/proc/driver/nvidia/gpus/*/information` |
-| packages | `dpkg-query`, `rpm -qa`, `pacman -Q`, `apk info`, `snap list`, `flatpak list` |
-| de | `$XDG_CURRENT_DESKTOP`, `$DESKTOP_SESSION`, `$XDG_SESSION_DESKTOP`; version via `gnome-shell --version`, `plasmashell --version`, etc. |
-| wm | `/proc/*/comm` scan for known WM process names + `--version` |
-| shell | `$SHELL` env var + `$SHELL --version` |
-| user, terminal | env vars `USER`, `TERM` |
-| cwd | `getcwd()` |
+| Field                          | Source                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| os_name, os_version, distro_id | `/etc/os-release` (`NAME=`, `VERSION=`, `ID=`)                                                                                         |
+| kernel                         | `/proc/version` → fallback `uname -r`                                                                                                  |
+| hostname                       | `/etc/hostname` → fallback `uname -n`                                                                                                  |
+| cpu\_\*                        | `/proc/cpuinfo`                                                                                                                        |
+| l1/l2/l3_cache                 | `/sys/devices/system/cpu/cpu0/cache/indexN/{level,size,type}`                                                                          |
+| total/free memory              | `/proc/meminfo` (`MemTotal:`, `MemAvailable:`)                                                                                         |
+| uptime                         | `/proc/uptime`                                                                                                                         |
+| gpu                            | `nvidia-smi`, `lspci`, `/proc/driver/nvidia/gpus/*/information`                                                                        |
+| packages                       | `dpkg-query`, `rpm -qa`, `pacman -Q`, `apk info`, `snap list`, `flatpak list`                                                          |
+| de                             | `$XDG_CURRENT_DESKTOP`, `$DESKTOP_SESSION`, `$XDG_SESSION_DESKTOP`; version via `gnome-shell --version`, `plasmashell --version`, etc. |
+| wm                             | `/proc/*/comm` scan for known WM process names + `--version`                                                                           |
+| shell                          | `$SHELL` env var + `$SHELL --version`                                                                                                  |
+| user, terminal                 | env vars `USER`, `TERM`                                                                                                                |
+| cwd                            | `getcwd()`                                                                                                                             |
 
 ## macOS Data Sources
 
-| Field | Source |
-|-------|--------|
-| os_name, os_version | `/usr/libexec/SystemVersion.plist` |
-| kernel, hostname | `uname()` |
-| distro_id | hardcoded `"macos"` |
-| cpu_vendor | `sysctl machdep.cpu.vendor` |
-| cpu_family | `sysctl machdep.cpu.family` |
-| cpu_model_name | `sysctl machdep.cpu.brand_string` |
-| cpu_cores | `sysctl hw.ncpu` |
-| l1/l2/l3_cache | `sysctl hw.l1dcachesize`, `hw.l2cachesize`, `hw.l3cachesize` |
-| total_memory | `sysctl hw.memsize` |
-| gpu | `system_profiler SPDisplaysDataType` (Chipset Model / Marketing Name) |
-| packages | `brew list -1`, `port installed` |
-| de | hardcoded `"Aqua"` + `sw_vers -productVersion` |
-| wm | hardcoded `"Quartz Compositor"` + `sw_vers -productVersion` |
-| uptime | `sysctl kern.boottime` → current time - boot time |
-| shell | `$SHELL` env var + `$SHELL --version` |
-| user, terminal | env vars `USER`, `TERM` |
+| Field               | Source                                                                |
+| ------------------- | --------------------------------------------------------------------- |
+| os_name, os_version | `/usr/libexec/SystemVersion.plist`                                    |
+| kernel, hostname    | `uname()`                                                             |
+| distro_id           | hardcoded `"macos"`                                                   |
+| cpu_vendor          | `sysctl machdep.cpu.vendor`                                           |
+| cpu_family          | `sysctl machdep.cpu.family`                                           |
+| cpu_model_name      | `sysctl machdep.cpu.brand_string`                                     |
+| cpu_cores           | `sysctl hw.ncpu`                                                      |
+| l1/l2/l3_cache      | `sysctl hw.l1dcachesize`, `hw.l2cachesize`, `hw.l3cachesize`          |
+| total_memory        | `sysctl hw.memsize`                                                   |
+| gpu                 | `system_profiler SPDisplaysDataType` (Chipset Model / Marketing Name) |
+| packages            | `brew list -1`, `port installed`                                      |
+| de                  | hardcoded `"Aqua"` + `sw_vers -productVersion`                        |
+| wm                  | hardcoded `"Quartz Compositor"` + `sw_vers -productVersion`           |
+| uptime              | `sysctl kern.boottime` → current time - boot time                     |
+| shell               | `$SHELL` env var + `$SHELL --version`                                 |
+| user, terminal      | env vars `USER`, `TERM`                                               |
 
 ## Zig 0.16.0 API Notes
 

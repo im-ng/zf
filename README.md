@@ -22,7 +22,7 @@ Displays OS, CPU, GPU, memory, packages, DE, WM, and system info alongside a dis
 
 ## Requirements
 
-- Zig 0.16.0
+- Zig 0.17.0+
 
 ## Build
 
@@ -271,8 +271,8 @@ zig build test
 
 ## Attribution
 
-_This entire project coded through AI Assistance. Specifically GLM 5.1 for plan and Hy3 for executions_
+Refer the [attribution](./attribution.md)
 
 ## License
 
-MIT
+MIT — see `LICENSE`.
